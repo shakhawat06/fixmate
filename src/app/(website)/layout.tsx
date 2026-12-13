@@ -3,6 +3,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
 import Navbar from "@/components/shared/Navbar";
 import { Roboto } from "next/font/google";
+import Footer from "@/components/shared/Footer";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -32,6 +33,7 @@ export default function RootLayout({
         >
           <Navbar />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
