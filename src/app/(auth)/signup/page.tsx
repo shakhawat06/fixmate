@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -24,6 +23,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { signUp } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 const roles = [
   {
@@ -50,17 +51,20 @@ export default function SignupPage() {
   const [role, setRole] = useState("customer");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const router= useRouter()
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget
+    const formData = new FormData(form)
 
     const userData = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      password: formData.get("password"),
-      confirmPassword: formData.get("confirmPassword"),
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      password: String(formData.get("password") || ""),
+      confirmPassword: String(formData.get("confirmPassword") || ""),
       role,
     };
 
@@ -69,14 +73,28 @@ export default function SignupPage() {
       return;
     }
 
-    // Connect your registration API here.
-    console.log("Registration Data:", userData);
+    try {
+      setLoading(true);
+      const { data } = await signUp.email({
+        name: userData.name,
+        email: userData.email,
+        password: userData.password,
+        role: userData.role,
+      });
+      console.log("Signup data:", data);
+      if(data.token) {
+        router.push('/')
+      }
+    } catch (error) {
+      console.error("Signup error:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <main className="min-h-screen bg-background px-4 py-10 sm:py-14">
       <div className="mx-auto flex w-full max-w-xl flex-col items-center">
-
         {/* Logo */}
         <div className="mb-8">
           <Logo />
@@ -100,7 +118,6 @@ export default function SignupPage() {
 
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-5">
-
               {/* Role Selection */}
               <div className="space-y-3">
                 <Label className="text-sm font-semibold">
@@ -193,7 +210,9 @@ export default function SignupPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   >
                     {showPassword ? (
@@ -207,9 +226,7 @@ export default function SignupPage() {
 
               {/* Confirm Password */}
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword">
-                  Confirm Password
-                </Label>
+                <Label htmlFor="confirmPassword">Confirm Password</Label>
 
                 <div className="relative">
                   <Input
@@ -225,9 +242,7 @@ export default function SignupPage() {
 
                   <button
                     type="button"
-                    onClick={() =>
-                      setShowConfirmPassword(!showConfirmPassword)
-                    }
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     aria-label={
                       showConfirmPassword ? "Hide password" : "Show password"
                     }
@@ -280,7 +295,6 @@ export default function SignupPage() {
                 Create Account
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-
             </form>
 
             {/* Sign In */}

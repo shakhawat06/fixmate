@@ -80,7 +80,7 @@ export default function HowItWorks() {
               <div key={step.number} className="group relative z-10">
                 <div className="flex flex-col items-center text-center">
                   {/* Icon */}
-                  <div className="relative flex h-108px w-108px items-center justify-center rounded-3xl border border-border bg-card shadow-lg shadow-black/[0.03] transition-all duration-300 group-hover:-translate-y-2 group-hover:border-orange-500 group-hover:shadow-orange-500/10">
+                  <div className="relative flex h-108px w-108px items-center justify-center rounded-3xl border border-border bg-card shadow-lg shadow-black/0.03 transition-all duration-300 group-hover:-translate-y-2 group-hover:border-orange-500 group-hover:shadow-orange-500/10">
                     <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-orange-500/10 transition-colors duration-300 group-hover:bg-orange-500">
                       <Icon className="h-9 w-9 text-orange-500 transition-colors group-hover:text-white" />
                     </div>

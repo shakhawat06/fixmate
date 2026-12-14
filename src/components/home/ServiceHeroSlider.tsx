@@ -99,7 +99,7 @@ export default function ServiceHeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const activeSlide = slides[activeIndex];
+  // const activeSlide = slides[activeIndex];
 
   const goToNext = () => {
     setActiveIndex((current) => (current + 1) % slides.length);
@@ -166,7 +166,7 @@ export default function ServiceHeroSlider() {
                 <div className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-orange-500/10 blur-[120px]" />
 
                 {/* Slide content */}
-                <div className="relative mx-auto flex min-h-[650px] max-w-7xl items-center px-5 py-20 sm:min-h-[700px] sm:px-8 lg:min-h-[690px] lg:px-12">
+                <div className="relative mx-auto flex `min-h-[650px]` max-w-7xl items-center px-5 py-20 `sm:min-h-[700px]` sm:px-8 `lg:min-h-[690px]` lg:px-12">
                   <div className="max-w-3xl">
                     {/* Badge */}
                     <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-orange-500/40 bg-orange-500/10 px-5 py-3 backdrop-blur-md">
@@ -200,7 +200,7 @@ export default function ServiceHeroSlider() {
                         size="lg"
                         className="h-14 rounded-full bg-orange-500 px-8 text-base font-bold text-white shadow-lg shadow-orange-500/20 hover:bg-orange-600"
                       >
-                        <Link
+                        <Link className="flex items-center"
                           href={`/services?search=${encodeURIComponent(
                             slide.category,
                           )}`}
@@ -266,7 +266,7 @@ export default function ServiceHeroSlider() {
               return (
                 <button
                   key={slide.id}
-                //   type="button"
+                  type="button"
                   onClick={() => setActiveIndex(index)}
                   aria-label={`Show ${slide.title}`}
                   aria-current={activeIndex === index ? "true" : undefined}
@@ -276,9 +276,6 @@ export default function ServiceHeroSlider() {
                       : "border border-white/10 bg-white/5 text-white/60 hover:border-orange-500/50 hover:text-white"
                   }`}
                 >
-                  {/* <Icon className="h-4 w-4 shrink-0" /> */}
-                  {/* <span className="hidden xl:inline">{slide.category}</span> */}
-                  {/* <span className="xl:hidden">{index + 1}</span> */}
                 </button>
               );
             })}

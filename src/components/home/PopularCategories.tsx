@@ -220,7 +220,7 @@ export default function PopularCategories() {
 
             <div className="text-center sm:text-left">
               <h3 className="text-xl font-bold sm:text-2xl">
-                Can`&apos;`t find what you need?
+                Can&apos;t find what you need?
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 Explore all available services and find your solution.

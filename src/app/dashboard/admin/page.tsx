@@ -1,0 +1,451 @@
+'use client'
+
+import {
+  Users,
+  Wrench,
+  CalendarCheck,
+  DollarSign,
+  ArrowUpRight,
+  ArrowDownRight,
+  MoreHorizontal,
+  Clock,
+  CheckCircle2,
+  XCircle,
+} from "lucide-react";
+
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+import {
+  ResponsiveContainer,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+} from "recharts";
+
+const stats = [
+  {
+    title: "Total Users",
+    value: "2,450",
+    change: "+12.5%",
+    positive: true,
+    icon: Users,
+    description: "Compared to last month",
+  },
+  {
+    title: "Technicians",
+    value: "186",
+    change: "+8.2%",
+    positive: true,
+    icon: Wrench,
+    description: "Compared to last month",
+  },
+  {
+    title: "Total Bookings",
+    value: "1,284",
+    change: "+18.7%",
+    positive: true,
+    icon: CalendarCheck,
+    description: "Compared to last month",
+  },
+  {
+    title: "Total Revenue",
+    value: "৳4,85,200",
+    change: "-2.4%",
+    positive: false,
+    icon: DollarSign,
+    description: "Compared to last month",
+  },
+];
+
+const chartData = [
+  { month: "Jan", bookings: 120, revenue: 32000 },
+  { month: "Feb", bookings: 180, revenue: 42000 },
+  { month: "Mar", bookings: 150, revenue: 38000 },
+  { month: "Apr", bookings: 250, revenue: 58000 },
+  { month: "May", bookings: 210, revenue: 52000 },
+  { month: "Jun", bookings: 320, revenue: 75000 },
+  { month: "Jul", bookings: 280, revenue: 68000 },
+  { month: "Aug", bookings: 390, revenue: 92000 },
+];
+
+const bookings = [
+  {
+    id: "#FM-1024",
+    customer: "Rahim Ahmed",
+    service: "AC Repair",
+    technician: "Karim Hasan",
+    date: "Dec 12, 2026",
+    amount: "৳1,500",
+    status: "Completed",
+  },
+  {
+    id: "#FM-1025",
+    customer: "Nusrat Jahan",
+    service: "Laptop Repair",
+    technician: "Sabbir Hossain",
+    date: "Dec 12, 2026",
+    amount: "৳2,000",
+    status: "Pending",
+  },
+  {
+    id: "#FM-1026",
+    customer: "Tanvir Islam",
+    service: "Refrigerator Repair",
+    technician: "Hasan Ali",
+    date: "Dec 11, 2026",
+    amount: "৳1,200",
+    status: "In Progress",
+  },
+  {
+    id: "#FM-1027",
+    customer: "Mim Akter",
+    service: "Smartphone Repair",
+    technician: "Rafi Ahmed",
+    date: "Dec 11, 2026",
+    amount: "৳800",
+    status: "Cancelled",
+  },
+  {
+    id: "#FM-1028",
+    customer: "Sakib Rahman",
+    service: "TV Repair",
+    technician: "Nayeem Khan",
+    date: "Dec 10, 2026",
+    amount: "৳1,800",
+    status: "Completed",
+  },
+];
+
+const activities = [
+  {
+    title: "New technician registered",
+    description: "Karim Hasan submitted a verification request.",
+    time: "10 minutes ago",
+    icon: Wrench,
+  },
+  {
+    title: "New booking received",
+    description: "A customer booked an AC repair service.",
+    time: "35 minutes ago",
+    icon: CalendarCheck,
+  },
+  {
+    title: "Booking completed",
+    description: "Booking #FM-1023 was completed successfully.",
+    time: "1 hour ago",
+    icon: CheckCircle2,
+  },
+];
+
+function StatusBadge({ status }: { status: string }) {
+  const styles: Record<string, string> = {
+    Completed: "bg-green-500/10 text-green-600 border-green-500/20",
+    Pending: "bg-yellow-500/10 text-yellow-600 border-yellow-500/20",
+    "In Progress": "bg-blue-500/10 text-blue-600 border-blue-500/20",
+    Cancelled: "bg-red-500/10 text-red-600 border-red-500/20",
+  };
+
+  return (
+    <Badge variant="outline" className={styles[status] || ""}>
+      {status}
+    </Badge>
+  );
+}
+
+export default function AdminDashboard() {
+  return (
+    <div className="mx-auto max-w-7xl space-y-8">
+      {/* Page Heading */}
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+            Dashboard Overview
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Welcome back! Here&apos;s what&apos;s happening with FixMate.
+          </p>
+        </div>
+
+        <Button className="w-fit bg-orange-500 text-white hover:bg-orange-600">
+          Download Report
+        </Button>
+      </div>
+
+      {/* Statistics */}
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+
+          return (
+            <Card key={stat.title} className="border-border shadow-sm">
+              <CardContent className="p-5">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+                    <Icon size={22} />
+                  </div>
+
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground"
+                    aria-label={`More options for ${stat.title}`}
+                  >
+                    <MoreHorizontal size={19} />
+                  </Button>
+                </div>
+
+                <p className="mt-5 text-sm font-medium text-muted-foreground">
+                  {stat.title}
+                </p>
+
+                <h2 className="mt-1 text-2xl font-extrabold tracking-tight">
+                  {stat.value}
+                </h2>
+
+                <div className="mt-3 flex items-center gap-2">
+                  <span
+                    className={`flex items-center text-xs font-semibold ${
+                      stat.positive ? "text-green-500" : "text-red-500"
+                    }`}
+                  >
+                    {stat.positive ? (
+                      <ArrowUpRight size={15} />
+                    ) : (
+                      <ArrowDownRight size={15} />
+                    )}
+                    {stat.change}
+                  </span>
+
+                  <span className="text-xs text-muted-foreground">
+                    {stat.description}
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+
+      {/* Charts and Activities */}
+      <div className="grid gap-6 xl:grid-cols-3">
+        <Card className="border-border xl:col-span-2">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+              <CardTitle>Booking Analytics</CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Monthly booking performance
+              </p>
+            </div>
+
+            <Badge variant="outline">2026</Badge>
+          </CardHeader>
+
+          <CardContent>
+            <div className="h-300px w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={chartData}>
+                  <defs>
+                    <linearGradient
+                      id="bookingGradient"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop offset="0%" stopColor="#f97316" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#f97316" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    stroke="var(--border)"
+                  />
+
+                  <XAxis
+                    dataKey="month"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+                  />
+
+                  <YAxis
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+                  />
+
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "var(--card)",
+                      border: "1px solid var(--border)",
+                      borderRadius: "12px",
+                      color: "var(--foreground)",
+                    }}
+                  />
+
+                  <Area
+                    type="monotone"
+                    dataKey="bookings"
+                    stroke="#f97316"
+                    strokeWidth={3}
+                    fill="url(#bookingGradient)"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Recent Activities */}
+        <Card className="border-border">
+          <CardHeader>
+            <CardTitle>Recent Activities</CardTitle>
+            <p className="text-sm text-muted-foreground">
+              Latest platform updates
+            </p>
+          </CardHeader>
+
+          <CardContent>
+            <div className="space-y-6">
+              {activities.map((activity) => {
+                const Icon = activity.icon;
+
+                return (
+                  <div key={activity.title} className="flex gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+                      <Icon size={19} />
+                    </div>
+
+                    <div>
+                      <p className="text-sm font-semibold">{activity.title}</p>
+                      <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                        {activity.description}
+                      </p>
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        {activity.time}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Recent Bookings */}
+      <Card className="border-border">
+        <CardHeader className="flex flex-row items-center justify-between">
+          <div>
+            <CardTitle>Recent Bookings</CardTitle>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Manage the latest customer service requests.
+            </p>
+          </div>
+
+          <Button variant="outline" size="sm">
+            View All
+          </Button>
+        </CardHeader>
+
+        <CardContent>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Booking ID</TableHead>
+                  <TableHead>Customer</TableHead>
+                  <TableHead>Service</TableHead>
+                  <TableHead>Technician</TableHead>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Amount</TableHead>
+                  <TableHead>Status</TableHead>
+                </TableRow>
+              </TableHeader>
+
+              <TableBody>
+                {bookings.map((booking) => (
+                  <TableRow key={booking.id}>
+                    <TableCell className="font-semibold text-orange-500">
+                      {booking.id}
+                    </TableCell>
+                    <TableCell className="font-medium">
+                      {booking.customer}
+                    </TableCell>
+                    <TableCell>{booking.service}</TableCell>
+                    <TableCell>{booking.technician}</TableCell>
+                    <TableCell className="whitespace-nowrap text-muted-foreground">
+                      {booking.date}
+                    </TableCell>
+                    <TableCell className="font-semibold">
+                      {booking.amount}
+                    </TableCell>
+                    <TableCell>
+                      <StatusBadge status={booking.status} />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Bottom Summary */}
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Card className="border-border">
+          <CardContent className="flex items-center gap-4 p-5">
+            <div className="rounded-xl bg-yellow-500/10 p-3 text-yellow-500">
+              <Clock size={22} />
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Pending Bookings</p>
+              <p className="text-2xl font-bold">48</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-border">
+          <CardContent className="flex items-center gap-4 p-5">
+            <div className="rounded-xl bg-green-500/10 p-3 text-green-500">
+              <CheckCircle2 size={22} />
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Completed Jobs</p>
+              <p className="text-2xl font-bold">986</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-border">
+          <CardContent className="flex items-center gap-4 p-5">
+            <div className="rounded-xl bg-red-500/10 p-3 text-red-500">
+              <XCircle size={22} />
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Cancelled Jobs</p>
+              <p className="text-2xl font-bold">32</p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
