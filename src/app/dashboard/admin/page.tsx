@@ -1,4 +1,5 @@
-'use client'
+
+"use client";
 
 import {
   Users,
@@ -11,9 +12,27 @@ import {
   Clock,
   CheckCircle2,
   XCircle,
+  Download,
+  Plus,
 } from "lucide-react";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 import {
   Table,
@@ -26,16 +45,6 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-
-import {
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-} from "recharts";
 
 const stats = [
   {
@@ -73,14 +82,18 @@ const stats = [
 ];
 
 const chartData = [
-  { month: "Jan", bookings: 120, revenue: 32000 },
-  { month: "Feb", bookings: 180, revenue: 42000 },
-  { month: "Mar", bookings: 150, revenue: 38000 },
-  { month: "Apr", bookings: 250, revenue: 58000 },
-  { month: "May", bookings: 210, revenue: 52000 },
-  { month: "Jun", bookings: 320, revenue: 75000 },
-  { month: "Jul", bookings: 280, revenue: 68000 },
-  { month: "Aug", bookings: 390, revenue: 92000 },
+  { month: "Jan", bookings: 120 },
+  { month: "Feb", bookings: 180 },
+  { month: "Mar", bookings: 150 },
+  { month: "Apr", bookings: 250 },
+  { month: "May", bookings: 210 },
+  { month: "Jun", bookings: 320 },
+  { month: "Jul", bookings: 280 },
+  { month: "Aug", bookings: 390 },
+  { month: "Sep", bookings: 350 },
+  { month: "Oct", bookings: 420 },
+  { month: "Nov", bookings: 380 },
+  { month: "Dec", bookings: 480 },
 ];
 
 const bookings = [
@@ -89,7 +102,7 @@ const bookings = [
     customer: "Rahim Ahmed",
     service: "AC Repair",
     technician: "Karim Hasan",
-    date: "Dec 12, 2026",
+    date: "Dec 15, 2026",
     amount: "৳1,500",
     status: "Completed",
   },
@@ -98,7 +111,7 @@ const bookings = [
     customer: "Nusrat Jahan",
     service: "Laptop Repair",
     technician: "Sabbir Hossain",
-    date: "Dec 12, 2026",
+    date: "Dec 15, 2026",
     amount: "৳2,000",
     status: "Pending",
   },
@@ -107,7 +120,7 @@ const bookings = [
     customer: "Tanvir Islam",
     service: "Refrigerator Repair",
     technician: "Hasan Ali",
-    date: "Dec 11, 2026",
+    date: "Dec 14, 2026",
     amount: "৳1,200",
     status: "In Progress",
   },
@@ -116,7 +129,7 @@ const bookings = [
     customer: "Mim Akter",
     service: "Smartphone Repair",
     technician: "Rafi Ahmed",
-    date: "Dec 11, 2026",
+    date: "Dec 14, 2026",
     amount: "৳800",
     status: "Cancelled",
   },
@@ -125,7 +138,7 @@ const bookings = [
     customer: "Sakib Rahman",
     service: "TV Repair",
     technician: "Nayeem Khan",
-    date: "Dec 10, 2026",
+    date: "Dec 13, 2026",
     amount: "৳1,800",
     status: "Completed",
   },
@@ -150,6 +163,12 @@ const activities = [
     time: "1 hour ago",
     icon: CheckCircle2,
   },
+  {
+    title: "New customer registered",
+    description: "A new customer joined FixMate.",
+    time: "2 hours ago",
+    icon: Users,
+  },
 ];
 
 function StatusBadge({ status }: { status: string }) {
@@ -169,8 +188,8 @@ function StatusBadge({ status }: { status: string }) {
 
 export default function AdminDashboard() {
   return (
-    <div className="mx-auto max-w-7xl space-y-8">
-      {/* Page Heading */}
+    <div className="mx-auto max-w-7xl space-y-7">
+      {/* Page heading */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -181,12 +200,21 @@ export default function AdminDashboard() {
           </p>
         </div>
 
-        <Button className="w-fit bg-orange-500 text-white hover:bg-orange-600">
-          Download Report
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" className="gap-2">
+            <Download size={16} />
+            <span className="hidden sm:inline">Export Report</span>
+            <span className="sm:hidden">Export</span>
+          </Button>
+
+          <Button className="gap-2 bg-orange-500 text-white hover:bg-orange-600">
+            <Plus size={17} />
+            Add Service
+          </Button>
+        </div>
       </div>
 
-      {/* Statistics */}
+      {/* Statistics cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
@@ -217,7 +245,7 @@ export default function AdminDashboard() {
                   {stat.value}
                 </h2>
 
-                <div className="mt-3 flex items-center gap-2">
+                <div className="mt-3 flex flex-wrap items-center gap-2">
                   <span
                     className={`flex items-center text-xs font-semibold ${
                       stat.positive ? "text-green-500" : "text-red-500"
@@ -241,15 +269,15 @@ export default function AdminDashboard() {
         })}
       </div>
 
-      {/* Charts and Activities */}
+      {/* Analytics and activity */}
       <div className="grid gap-6 xl:grid-cols-3">
         <Card className="border-border xl:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
               <CardTitle>Booking Analytics</CardTitle>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <CardDescription className="mt-1">
                 Monthly booking performance
-              </p>
+              </CardDescription>
             </div>
 
             <Badge variant="outline">2026</Badge>
@@ -258,7 +286,10 @@ export default function AdminDashboard() {
           <CardContent>
             <div className="h-300px w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartData}>
+                <AreaChart
+                  data={chartData}
+                  margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+                >
                   <defs>
                     <linearGradient
                       id="bookingGradient"
@@ -267,8 +298,16 @@ export default function AdminDashboard() {
                       x2="0"
                       y2="1"
                     >
-                      <stop offset="0%" stopColor="#f97316" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#f97316" stopOpacity={0} />
+                      <stop
+                        offset="0%"
+                        stopColor="#f97316"
+                        stopOpacity={0.3}
+                      />
+                      <stop
+                        offset="95%"
+                        stopColor="#f97316"
+                        stopOpacity={0}
+                      />
                     </linearGradient>
                   </defs>
 
@@ -282,13 +321,19 @@ export default function AdminDashboard() {
                     dataKey="month"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+                    tick={{
+                      fill: "var(--muted-foreground)",
+                      fontSize: 12,
+                    }}
                   />
 
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+                    tick={{
+                      fill: "var(--muted-foreground)",
+                      fontSize: 12,
+                    }}
                   />
 
                   <Tooltip
@@ -303,9 +348,11 @@ export default function AdminDashboard() {
                   <Area
                     type="monotone"
                     dataKey="bookings"
+                    name="Bookings"
                     stroke="#f97316"
                     strokeWidth={3}
                     fill="url(#bookingGradient)"
+                    activeDot={{ r: 5 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -313,13 +360,13 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
 
-        {/* Recent Activities */}
+        {/* Recent activities */}
         <Card className="border-border">
           <CardHeader>
             <CardTitle>Recent Activities</CardTitle>
-            <p className="text-sm text-muted-foreground">
+            <CardDescription>
               Latest platform updates
-            </p>
+            </CardDescription>
           </CardHeader>
 
           <CardContent>
@@ -333,8 +380,10 @@ export default function AdminDashboard() {
                       <Icon size={19} />
                     </div>
 
-                    <div>
-                      <p className="text-sm font-semibold">{activity.title}</p>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold">
+                        {activity.title}
+                      </p>
                       <p className="mt-1 text-xs leading-5 text-muted-foreground">
                         {activity.description}
                       </p>
@@ -350,18 +399,18 @@ export default function AdminDashboard() {
         </Card>
       </div>
 
-      {/* Recent Bookings */}
+      {/* Recent bookings */}
       <Card className="border-border">
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle>Recent Bookings</CardTitle>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <CardDescription className="mt-1">
               Manage the latest customer service requests.
-            </p>
+            </CardDescription>
           </div>
 
           <Button variant="outline" size="sm">
-            View All
+            <a href="/admin/bookings">View All</a>
           </Button>
         </CardHeader>
 
@@ -386,17 +435,22 @@ export default function AdminDashboard() {
                     <TableCell className="font-semibold text-orange-500">
                       {booking.id}
                     </TableCell>
+
                     <TableCell className="font-medium">
                       {booking.customer}
                     </TableCell>
+
                     <TableCell>{booking.service}</TableCell>
                     <TableCell>{booking.technician}</TableCell>
+
                     <TableCell className="whitespace-nowrap text-muted-foreground">
                       {booking.date}
                     </TableCell>
+
                     <TableCell className="font-semibold">
                       {booking.amount}
                     </TableCell>
+
                     <TableCell>
                       <StatusBadge status={booking.status} />
                     </TableCell>
@@ -408,7 +462,7 @@ export default function AdminDashboard() {
         </CardContent>
       </Card>
 
-      {/* Bottom Summary */}
+      {/* Booking summary */}
       <div className="grid gap-4 sm:grid-cols-3">
         <Card className="border-border">
           <CardContent className="flex items-center gap-4 p-5">
@@ -416,7 +470,9 @@ export default function AdminDashboard() {
               <Clock size={22} />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Pending Bookings</p>
+              <p className="text-sm text-muted-foreground">
+                Pending Bookings
+              </p>
               <p className="text-2xl font-bold">48</p>
             </div>
           </CardContent>
@@ -428,7 +484,9 @@ export default function AdminDashboard() {
               <CheckCircle2 size={22} />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Completed Jobs</p>
+              <p className="text-sm text-muted-foreground">
+                Completed Jobs
+              </p>
               <p className="text-2xl font-bold">986</p>
             </div>
           </CardContent>
@@ -440,7 +498,9 @@ export default function AdminDashboard() {
               <XCircle size={22} />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Cancelled Jobs</p>
+              <p className="text-sm text-muted-foreground">
+                Cancelled Jobs
+              </p>
               <p className="text-2xl font-bold">32</p>
             </div>
           </CardContent>

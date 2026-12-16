@@ -82,11 +82,11 @@ export default function SignupPage() {
         role: userData.role,
       });
       console.log("Signup data:", data);
-      if(data.token) {
+      if(data?.token) {
         router.push('/')
       }
     } catch (error) {
-      console.error("Signup error:", error);
+      console.error("Signup error:",error);
     } finally {
       setLoading(false);
     }

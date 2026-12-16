@@ -8,6 +8,8 @@ import { Menu, X } from "lucide-react";
 import Logo from "@/components/shared/Logo";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "./ThemeToggle";
+import { useSession } from "@/lib/auth-client";
+import { AvatarDropdown } from "./AvatarDropdown";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -20,6 +22,13 @@ export default function Navbar() {
   const [mobileMenu, setMobileMenu] = useState(false);
 
   const closeMenu = () => setMobileMenu(false);
+
+  const {
+    data: session,
+  } = useSession();
+
+  const user = session?.user;
+
 
   return (
     <>
@@ -51,17 +60,23 @@ export default function Navbar() {
             })}
           </div>
 
-
           {/* Desktop Auth Buttons */}
           <div className="hidden items-center gap-3 md:flex">
-          <ThemeToggle />   
-            <Button variant="ghost">
-              <Link href="/signin">Sign In</Link>
-            </Button>
+            <ThemeToggle />
 
-            <Button className="bg-orange-500 text-white hover:bg-orange-600">
-              <Link href="/signup">Sign Up</Link>
-            </Button>
+            {user ? (
+              <><AvatarDropdown user={user} /></>
+            ) : (
+              <>
+                <Button variant="ghost">
+                  <Link href="/signin">Sign In</Link>
+                </Button>
+
+                <Button className="bg-orange-500 text-white hover:bg-orange-600">
+                  <Link href="/signup">Sign Up</Link>
+                </Button>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -110,7 +125,7 @@ export default function Navbar() {
               })}
 
               {/* Theme Toggle */}
-              <ThemeToggle />   
+              <ThemeToggle />
 
               {/* Mobile Auth Buttons */}
               <div className="mt-3 flex flex-col gap-3 border-t border-border pt-5">
@@ -136,9 +151,6 @@ export default function Navbar() {
     </>
   );
 }
-
-
-
 
 // "use client";
 
@@ -200,7 +212,7 @@ export default function Navbar() {
 
 //           {/* Desktop Auth Buttons */}
 //           <div className="hidden items-center gap-3 md:flex">
-//             <ThemeToggle />   
+//             <ThemeToggle />
 //             <Button
 //               variant="outline"
 //               className="h-12 rounded-full border-white/40 bg-transparent px-6 text-white hover:border-orange-500 hover:bg-orange-500/10 hover:text-orange-500"

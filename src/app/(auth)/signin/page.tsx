@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -25,28 +24,41 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { signIn } from "@/lib/auth-client";
 
 export default function SigninPage() {
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget
+    const formData = new FormData(form)
 
-    const loginData = {
-      email: formData.get("email"),
-      password: formData.get("password"),
+    const userData = {
+      email: String(formData.get("email") || "").trim(),
+      password: String(formData.get("password") || ""),
     };
 
     // Connect your login API here.
-    console.log("Login Data:", loginData);
+    console.log("Login Data:", userData);
+
+    try {
+      const { data } = await signIn.email({
+        email: userData.email, 
+        password: userData.password, 
+        callbackURL: "/", 
+      });
+      console.log('Singin data', data);
+      
+    } catch (error) {
+      console.error("SignIn error:",error);
+    } 
   };
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-md">
-
         {/* Logo */}
         <div className="mb-8 flex justify-center">
           <Logo />
@@ -70,7 +82,6 @@ export default function SigninPage() {
 
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-5">
-
               {/* Email */}
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
@@ -119,7 +130,9 @@ export default function SigninPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   >
                     {showPassword ? (
