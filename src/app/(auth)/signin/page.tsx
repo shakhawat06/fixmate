@@ -41,8 +41,6 @@ export default function SigninPage() {
     };
 
     // Connect your login API here.
-    console.log("Login Data:", userData);
-
     try {
       const { data } = await signIn.email({
         email: userData.email, 
