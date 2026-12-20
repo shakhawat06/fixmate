@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 import Link from "next/link";
 import {
   AlignLeft,
@@ -140,14 +140,18 @@ export default function SignupPage() {
       image: string;
       email: string;
       password: string;
-      role: string;
+      role: "customer" | "technician" | "admin";
       phone: string;
       area: string;
       bio: string;
     };
     const { data, error } = await signUp.email({
       ...user,
+      phone: Number(user.phone),
     });
+    if (error) {
+      console.error(error.message);
+    }
     console.log("target", data);
 
     // const payload = {
