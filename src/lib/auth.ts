@@ -13,8 +13,20 @@ export const auth = betterAuth({
     additionalFields: {
       role: {
         type: ["customer", "technician", "admin"],
-        input: false,
+        input: true,
       },
+      bio: {
+        type: 'string',
+        input: true
+      },
+      phone: {
+        type: 'number',
+        input: true
+      },
+      area: {
+        type: 'string',
+        input: true
+      }
     },
   },
   database: mongodbAdapter(db, {

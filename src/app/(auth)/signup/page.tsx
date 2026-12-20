@@ -134,22 +134,22 @@ export default function SignupPage() {
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const formData = new FormData(e.target)
+    const formData = new FormData(e.target);
     const user = Object.fromEntries(formData.entries()) as {
-      name: string
-      image: string
-      email: string
-      password: string,
-      role: string,
-      phone: string,
-      area: string,
-      bio: string
-    }
-    const {data, error} = await signUp.email({
-      ...user
-    })
-    console.log('target', data);
-    
+      name: string;
+      image: string;
+      email: string;
+      password: string;
+      role: string;
+      phone: string;
+      area: string;
+      bio: string;
+    };
+    const { data, error } = await signUp.email({
+      ...user,
+    });
+    console.log("target", data);
+
     // const payload = {
     //   ...Object.fromEntries(formData),
     //   role,
