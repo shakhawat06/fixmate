@@ -1,66 +1,75 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { Menu } from "@base-ui/react/menu"
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Menu } from "@base-ui/react/menu";
 import {
   ChevronDown,
   LayoutDashboard,
   Loader2,
   LogOut,
   Settings,
-} from "lucide-react"
+} from "lucide-react";
 
-import { signOut } from "@/lib/auth-client"
-import { cn } from "@/lib/utils"
+import { signOut } from "@/lib/auth-client";
+import { cn } from "@/lib/utils";
 
 type SessionUser = {
-  name: string
-  email: string
-  image?: string | null
-  role?: string | null
-}
+  name: string;
+  email: string;
+  image?: string | null;
+  role?: string | null;
+};
 
 const ROLE_LABELS: Record<string, string> = {
   customer: "Customer",
   technician: "Technician",
   admin: "Admin",
-}
+};
 
 const itemClass =
-  "flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm text-foreground outline-none select-none data-highlighted:bg-muted data-highlighted:text-foreground"
+  "flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm text-foreground outline-none select-none data-highlighted:bg-muted data-highlighted:text-foreground";
 
 const destructiveItemClass =
-  "flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm text-destructive outline-none select-none data-highlighted:bg-destructive/10 data-highlighted:text-destructive data-disabled:pointer-events-none data-disabled:opacity-60"
+  "flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm text-destructive outline-none select-none data-highlighted:bg-destructive/10 data-highlighted:text-destructive data-disabled:pointer-events-none data-disabled:opacity-60";
 
 const avatarClass =
-  "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-sm font-semibold text-white ring-1 ring-[#6ea8ff]/40"
+  "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-sm font-semibold text-white ring-1 ring-[#6ea8ff]/40";
 
 export function UserMenu({
   user,
   className,
 }: {
-  user: SessionUser
-  className?: string
+  user: SessionUser;
+  className?: string;
 }) {
-  const router = useRouter()
-  const [signingOut, setSigningOut] = useState(false)
+  const router = useRouter();
+  const [signingOut, setSigningOut] = useState(false);
 
-  const initial = user.name?.charAt(0).toUpperCase() || "?"
-  const roleLabel = user.role ? (ROLE_LABELS[user.role] ?? user.role) : "Member"
+  const initial = user.name?.charAt(0).toUpperCase() || "?";
+  const roleLabel = user.role
+    ? (ROLE_LABELS[user.role] ?? user.role)
+    : "Member";
+
+  const dashboardLink =
+    user.role === "admin"
+      ? "/dashboard/admin"
+      : user.role === "customer"
+        ? "/dashboard/customer"
+        : "/dashboard/technician";
 
   async function handleSignOut() {
-    setSigningOut(true)
-    const { error } = await signOut()
+    setSigningOut(true);
+    const { error } = await signOut();
 
     if (error) {
-      setSigningOut(false)
-      return
+      setSigningOut(false);
+      return;
     }
 
-    router.push("/")
-    router.refresh()
+    router.push("/");
+    router.refresh();
   }
 
   return (
@@ -114,16 +123,13 @@ export function UserMenu({
             <Menu.Separator className="my-1 h-px bg-border" />
 
             <Menu.Item
-              render={<Link href="/dashboard" />}
+              render={<Link href={dashboardLink} />}
               className={itemClass}
             >
               <LayoutDashboard className="size-4 text-muted-foreground" />
               Dashboard
             </Menu.Item>
-            <Menu.Item
-              render={<Link href="/settings" />}
-              className={itemClass}
-            >
+            <Menu.Item render={<Link href="/settings" />} className={itemClass}>
               <Settings className="size-4 text-muted-foreground" />
               Settings
             </Menu.Item>
@@ -146,5 +152,5 @@ export function UserMenu({
         </Menu.Positioner>
       </Menu.Portal>
     </Menu.Root>
-  )
+  );
 }

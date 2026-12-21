@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight, Clock, MapPin, ShieldCheck, Star } from "lucide-react"
 
 import { Navbar } from "@/components/layout/navbar"
+import { Footer } from "@/components/layout/footer"
 import { CategorySlider } from "@/components/home/category-slider"
 
 const STATS = [
@@ -93,6 +94,8 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      <Footer />
     </>
   )
 }
