@@ -5,7 +5,9 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, Wrench, X } from "lucide-react"
 
+import { useSession } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
+import { UserMenu } from "@/components/layout/user-menu"
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -21,6 +23,7 @@ const signUpClass =
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const { data: session, isPending } = useSession()
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#1e3a8a]/40 bg-background/80 backdrop-blur-xl">
@@ -63,12 +66,23 @@ export function Navbar() {
 
         {/* Desktop auth */}
         <div className="hidden items-center gap-2 md:flex">
-          <Link href="/signin" className={authLinkClass}>
-            Sign in
-          </Link>
-          <Link href="/signup" className={signUpClass}>
-            Sign up
-          </Link>
+          {isPending ? (
+            <span
+              aria-hidden
+              className="size-9 animate-pulse rounded-full bg-muted"
+            />
+          ) : session ? (
+            <UserMenu user={session.user} />
+          ) : (
+            <>
+              <Link href="/signin" className={authLinkClass}>
+                Sign in
+              </Link>
+              <Link href="/signup" className={signUpClass}>
+                Sign up
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile toggle */}
@@ -110,17 +124,32 @@ export function Navbar() {
               )
             })}
           </ul>
-          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3">
-            <Link
-              href="/signin"
-              onClick={() => setOpen(false)}
-              className={cn(authLinkClass, "border border-input")}
-            >
-              Sign in
-            </Link>
-            <Link href="/signup" onClick={() => setOpen(false)} className={signUpClass}>
-              Sign up
-            </Link>
+          <div className="mt-3 border-t border-border pt-3">
+            {isPending ? (
+              <span
+                aria-hidden
+                className="block h-10 animate-pulse rounded-lg bg-muted"
+              />
+            ) : session ? (
+              <UserMenu user={session.user} className="w-full" />
+            ) : (
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/signin"
+                  onClick={() => setOpen(false)}
+                  className={cn(authLinkClass, "border border-input")}
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={() => setOpen(false)}
+                  className={signUpClass}
+                >
+                  Sign up
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}
