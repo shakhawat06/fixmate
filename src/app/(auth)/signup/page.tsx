@@ -148,28 +148,12 @@ export default function SignupPage() {
     const { data, error } = await signUp.email({
       ...user,
       phone: Number(user.phone),
+      image: user.image
     });
     if (error) {
       console.error(error.message);
     }
     console.log("target", data);
-
-    // const payload = {
-    //   ...Object.fromEntries(formData),
-    //   role,
-    //   profilePicture: avatarUrl,
-    // };
-
-    // TODO: send the payload to the signup API / server action.
-    // console.log("Signup payload:", payload);
-
-    // const { data, error } = await signUp.email({
-    //   name: data.name, // required, The name of the user.
-    //   email: "john.doe@example.com", // required, The email address of the user.
-    //   password: "password1234", // required, The password of the user. It should be at least 8 characters long and max 128 by default.
-    //   image: "https://example.com/image.png", // An optional profile image of the user.
-    //   callbackURL: "https://example.com/callback", // An optional URL to redirect to after the user signs up.
-    // });
   }
 
   return (
