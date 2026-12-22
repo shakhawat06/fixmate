@@ -4,6 +4,8 @@ import { ArrowRight, Clock, MapPin, ShieldCheck, Star } from "lucide-react"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import { CategorySlider } from "@/components/home/category-slider"
+import { HowItWorks } from "@/components/home/how-it-works"
+import { PopularCategories } from "@/components/home/popular-categories"
 
 const STATS = [
   { value: "2,400+", label: "Repairs completed" },
@@ -93,6 +95,9 @@ export default function Home() {
             <CategorySlider />
           </div>
         </section>
+
+        <HowItWorks />
+        <PopularCategories />
       </main>
 
       <Footer />

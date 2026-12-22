@@ -268,7 +268,7 @@ export default function MyServicesPage() {
         </div>
 
         <Button className="bg-blue-600 text-white hover:bg-blue-700">
-          <Link href="/dashboard/technician/add-service">
+          <Link href="/dashboard/technician/add-service" className="flex items-center">
             <Plus className="mr-2 size-4" />
             Add New Service
           </Link>
@@ -500,7 +500,7 @@ export default function MyServicesPage() {
                       size="sm"
                       className="flex-1"
                     >
-                      <Link href={`/services/${service._id}`}>
+                      <Link href={`/dashboard/technician/my-services/view/${service._id}`} className="flex items-center cursor-pointer">
                         <Eye className="mr-2 size-4" />
                         View
                       </Link>
@@ -511,8 +511,8 @@ export default function MyServicesPage() {
                       size="sm"
                       className="flex-1"
                     >
-                      <Link
-                        href={`/dashboard/technician/edit-service/${service._id}`}
+                      <Link className="flex items-center cursor-pointer"
+                        href={`/dashboard/technician/my-services/edit-service/${service._id}`}
                       >
                         <Pencil className="mr-2 size-4" />
                         Edit
@@ -522,7 +522,7 @@ export default function MyServicesPage() {
                     <Button
                       variant="outline"
                       size="icon"
-                      className="size-9 shrink-0 border-red-500/20 text-red-400 hover:bg-red-500/10 hover:text-red-400"
+                      className="size-9 shrink-0 border-red-500/20 text-red-400 hover:bg-red-500/10 hover:text-red-400 cursor-pointer"
                       disabled={deletingId === service._id}
                       onClick={() => handleDelete(service._id)}
                     >
@@ -560,7 +560,7 @@ export default function MyServicesPage() {
 
               {services.length === 0 && (
                 <Button className="mt-5 bg-blue-600 hover:bg-blue-700">
-                  <Link href="/dashboard/technician/add-service">
+                  <Link href="/dashboard/technician/add-service" className="flex items-center">
                     <Plus className="mr-2 size-4" />
                     Add Your First Service
                   </Link>
