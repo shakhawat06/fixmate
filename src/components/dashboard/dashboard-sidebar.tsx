@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
+  BriefcaseBusiness,
   CalendarDays,
   CreditCard,
   HelpCircle,
@@ -80,6 +81,11 @@ const ROLE_MENUS: Record<RoleKey, RoleMenu> = {
         href: "/dashboard/technician/requests",
         label: "Requests",
         icon: Inbox,
+      },
+      {
+        href: "/dashboard/technician/in-progress",
+        label: "In Progress",
+        icon: BriefcaseBusiness,
       },
     ],
   },

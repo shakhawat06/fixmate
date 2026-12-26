@@ -53,13 +53,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/">) {
                       Welcome back, {firstName}
                     </h1>
                   </div>
-                  <Link
-                    href="/services"
-                    className="inline-flex h-9 w-fit items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0a1f44] via-[#1e4d91] to-[#2f6bff] px-4 text-sm font-medium text-white shadow-md shadow-[#2f6bff]/25 transition hover:brightness-110"
-                  >
-                    Book a service
-                    <ArrowRight className="size-4" />
-                  </Link>
+                  
                   <SignOut />
                 </header>
 

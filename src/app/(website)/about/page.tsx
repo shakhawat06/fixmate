@@ -92,8 +92,6 @@ const AUDIENCES = [
 export default function AboutPage() {
   return (
     <>
-      <Navbar />
-
       <main className="flex-1 pt-16">
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-border">
@@ -310,8 +308,6 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </>
   )
 }

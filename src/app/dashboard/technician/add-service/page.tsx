@@ -1,38 +1,3 @@
-// import type { Metadata } from "next"
-// import { headers } from "next/headers"
-// import { redirect } from "next/navigation"
-
-// import { auth } from "@/lib/auth"
-
-// import { AddServiceForm } from "./add-service-form"
-
-// export const metadata: Metadata = {
-//   title: "Add service",
-//   description: "List a new repair service on FixMate.",
-// }
-
-// export default async function AddServicePage() {
-//   const session = await auth.api.getSession({ headers: await headers() })
-//   if (!session) redirect("/signin")
-
-//   if (session.user.role !== "technician") {
-//     redirect(
-//       session.user.role === "admin" ? "/dashboard/admin" : "/dashboard/customer",
-//     )
-//   }
-
-//   return (
-//     <AddServiceForm
-//       technician={{
-//         name: session.user.name,
-//         email: session.user.email,
-//       }}
-//     />
-//   )
-// }
-
-
-
 "use client";
 
 import { useState } from "react";

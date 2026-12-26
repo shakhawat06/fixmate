@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import {
   ArrowRight,
   Check,
@@ -30,6 +30,9 @@ export default function SigninPage() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const searchParam = useSearchParams()
+  const redirectTo = searchParam.get('redirectTo') ?? '/'
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError(null)
@@ -48,7 +51,7 @@ export default function SigninPage() {
       return
     }
 
-    router.push("/")
+    router.push(redirectTo)
     router.refresh()
   }
 

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -21,10 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Select,
   SelectContent,
@@ -57,6 +53,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import Image from "next/image";
 
 interface Service {
   _id: string;
@@ -105,11 +102,9 @@ export default function AdminServicesPage() {
 
       const data = await res.json();
 
-      setServices(Array.isArray(data) ? data : data.services ?? []);
+      setServices(Array.isArray(data) ? data : (data.services ?? []));
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Something went wrong."
-      );
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -122,13 +117,13 @@ export default function AdminServicesPage() {
   // Statistics
   const totalServices = services.length;
   const approvedServices = services.filter(
-    (service) => service.approvalStatus === "approved"
+    (service) => service.approvalStatus === "approved",
   ).length;
   const pendingServices = services.filter(
-    (service) => service.approvalStatus === "pending"
+    (service) => service.approvalStatus === "pending",
   ).length;
   const rejectedServices = services.filter(
-    (service) => service.approvalStatus === "rejected"
+    (service) => service.approvalStatus === "rejected",
   ).length;
 
   // Search and filters
@@ -143,12 +138,10 @@ export default function AdminServicesPage() {
         service.serviceArea.toLowerCase().includes(keyword);
 
       const matchesStatus =
-        statusFilter === "all" ||
-        service.approvalStatus === statusFilter;
+        statusFilter === "all" || service.approvalStatus === statusFilter;
 
       const matchesCategory =
-        categoryFilter === "all" ||
-        service.category === categoryFilter;
+        categoryFilter === "all" || service.category === categoryFilter;
 
       return matchesSearch && matchesStatus && matchesCategory;
     });
@@ -161,18 +154,15 @@ export default function AdminServicesPage() {
       setUpdating(true);
       setError("");
 
-      const res = await fetch(
-        `${API_URL}/services/${selectedService._id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            approvalStatus: action,
-          }),
-        }
-      );
+      const res = await fetch(`${API_URL}/services/${selectedService._id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          approvalStatus: action,
+        }),
+      });
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -183,16 +173,14 @@ export default function AdminServicesPage() {
         prev.map((service) =>
           service._id === selectedService._id
             ? { ...service, approvalStatus: action }
-            : service
-        )
+            : service,
+        ),
       );
 
       setSelectedService(null);
       setAction(null);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Update failed."
-      );
+      setError(err instanceof Error ? err.message : "Update failed.");
     } finally {
       setUpdating(false);
     }
@@ -220,15 +208,11 @@ export default function AdminServicesPage() {
 
       setServices((prev) =>
         prev.map((item) =>
-          item._id === service._id
-            ? { ...item, isAvailable: nextValue }
-            : item
-        )
+          item._id === service._id ? { ...item, isAvailable: nextValue } : item,
+        ),
       );
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Update failed."
-      );
+      setError(err instanceof Error ? err.message : "Update failed.");
     }
   };
 
@@ -304,9 +288,7 @@ export default function AdminServicesPage() {
             <Card key={stat.label} className="border-border bg-card">
               <CardContent className="flex items-center justify-between p-5">
                 <div>
-                  <p className="text-sm text-muted-foreground">
-                    {stat.label}
-                  </p>
+                  <p className="text-sm text-muted-foreground">{stat.label}</p>
                   <p className="mt-2 text-3xl font-bold">{stat.value}</p>
                 </div>
 
@@ -334,7 +316,7 @@ export default function AdminServicesPage() {
             </div>
 
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-full lg:w-[180px]">
+              <SelectTrigger className="w-full lg:w-45">
                 <Filter className="mr-2 h-4 w-4" />
                 <SelectValue placeholder="Approval status" />
               </SelectTrigger>
@@ -347,7 +329,7 @@ export default function AdminServicesPage() {
             </Select>
 
             <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-              <SelectTrigger className="w-full lg:w-[180px]">
+              <SelectTrigger className="w-full lg:w-45">
                 <SelectValue placeholder="Category" />
               </SelectTrigger>
               <SelectContent>
@@ -357,9 +339,7 @@ export default function AdminServicesPage() {
                 <SelectItem value="AC">AC</SelectItem>
                 <SelectItem value="Refrigerator">Refrigerator</SelectItem>
                 <SelectItem value="TV">TV</SelectItem>
-                <SelectItem value="Washing Machine">
-                  Washing Machine
-                </SelectItem>
+                <SelectItem value="Washing Machine">Washing Machine</SelectItem>
                 <SelectItem value="Electrical">Electrical</SelectItem>
               </SelectContent>
             </Select>
@@ -423,14 +403,16 @@ export default function AdminServicesPage() {
                   <TableRow key={service._id}>
                     {/* Service */}
                     <TableCell>
-                      <div className="flex min-w-[220px] items-center gap-3">
-                        <img
+                      <div className="flex min-w-55 items-center gap-3">
+                        <Image
+                          width={200}
+                          height={200}
                           src={service.image}
                           alt={service.title}
                           className="h-12 w-12 rounded-lg object-cover"
                         />
                         <div className="min-w-0">
-                          <p className="max-w-[180px] truncate font-medium">
+                          <p className="max-w-45 truncate font-medium">
                             {service.title}
                           </p>
                           <p className="text-xs text-muted-foreground">
@@ -442,7 +424,7 @@ export default function AdminServicesPage() {
 
                     {/* Technician */}
                     <TableCell>
-                      <div className="min-w-[150px]">
+                      <div className="min-w-37.5">
                         <p className="font-medium">{service.technicianName}</p>
                         <p className="text-xs text-muted-foreground">
                           {service.technicianEmail}
@@ -494,14 +476,14 @@ export default function AdminServicesPage() {
                     {/* Actions */}
                     <TableCell className="text-right">
                       <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
+                        <DropdownMenuTrigger>
                           <Button variant="ghost" size="icon">
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
 
                         <DropdownMenuContent align="end">
-                          <DropdownMenuItem asChild>
+                          <DropdownMenuItem>
                             <Link
                               href={`/dashboard/admin/services/view/${service._id}`}
                             >
@@ -580,9 +562,7 @@ export default function AdminServicesPage() {
           </AlertDialogHeader>
 
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={updating}>
-              Cancel
-            </AlertDialogCancel>
+            <AlertDialogCancel disabled={updating}>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={(e) => {
                 e.preventDefault();
@@ -595,9 +575,7 @@ export default function AdminServicesPage() {
                   : ""
               }
             >
-              {updating && (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              )}
+              {updating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {action === "approved" ? "Approve" : "Reject"}
             </AlertDialogAction>
           </AlertDialogFooter>
