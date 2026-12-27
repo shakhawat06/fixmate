@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { UserRound, Mail, Wrench, X,  CircleDollarSignIcon } from "lucide-react";
+import { UserRound, Mail, Wrench, CircleDollarSignIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import CustomerCancleRequest from "./CustomerCancleRequest";
 
 type Booking = {
   _id: string | { $oid: string };
@@ -113,13 +114,7 @@ export default function CustomerBookings({ booking }: { booking: Booking }) {
 
             <div className="flex flex-wrap gap-2">
               {status === "pending" && (
-                <Button
-                  variant="outline"
-                  className="border-red-500/30 bg-red-500/5 text-red-400 hover:bg-red-500/10 hover:text-red-300 flex items-center"
-                >
-                  <X />
-                  Cancel Booking
-                </Button>
+                <CustomerCancleRequest booking={booking} />
               )}
 
               {status === "in progress" && (
