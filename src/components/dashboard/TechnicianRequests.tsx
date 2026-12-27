@@ -120,9 +120,9 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
 
   const router = useRouter()
 
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const hangleAcceptButton = async (id) => {
     // alert(id)
-    const API_URL = process.env.NEXT_PUBLIC_API_URL;
     const res = await fetch(`${API_URL}/request/${id}`, {
         method: 'PATCH',
     })
@@ -131,6 +131,17 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
     
     if(result.acknowledged) {
         router.refresh()
+    }
+  }
+
+  const handleCancleService = async (id) => {
+    const res  = await fetch(`${API_URL}/request/cancleRequest/${id}`, {
+      method: 'PATCH'
+    })
+    const result = await res.json()
+    console.log(result);
+    if(result.acknowledged) {
+      router.refresh()
     }
   }
 
@@ -271,6 +282,7 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
 
                         <div className="flex flex-wrap gap-2">
                           <Button
+                            onClick={() => handleCancleService(request._id)}
                             variant="destructive"
                             className="border-zinc-700 bg-transparent text-zinc-300 hover:border-blue-500 hover:bg-blue-500/10 hover:text-blue-400"
                           >
