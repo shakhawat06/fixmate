@@ -9,6 +9,7 @@ import { auth } from "@/lib/auth";
 import "@/app/globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import SignOut from "@/components/layout/SignOut";
+import { Toaster } from "@/components/ui/toast";
 
 
 export const metadata: Metadata = {
@@ -58,6 +59,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/">) {
                 </header>
 
                 {children}
+                <Toaster />
               </main>
             </div>
           </div>

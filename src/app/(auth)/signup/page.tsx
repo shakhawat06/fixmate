@@ -22,6 +22,8 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { signUp } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
+import { toast } from "@/components/ui/toast";
 
 type Role = "customer" | "technician" | "admin";
 
@@ -130,6 +132,7 @@ export default function SignupPage() {
       setUploading(false);
     }
   }
+  const router = useRouter();
 
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -148,12 +151,18 @@ export default function SignupPage() {
     const { data, error } = await signUp.email({
       ...user,
       phone: Number(user.phone),
-      image: user.image
+      image: user.image,
     });
+    if (data?.token) {
+      router.push("/signin");
+      toast.add({
+        type: "success",
+        description: "Account has been created.",
+      });
+    }
     if (error) {
       console.error(error.message);
     }
-    console.log("target", data);
   }
 
   return (

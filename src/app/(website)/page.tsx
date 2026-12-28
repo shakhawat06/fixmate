@@ -100,7 +100,6 @@ export default function Home() {
         <PopularCategories />
       </main>
 
-      <Footer />
     </>
   )
 }

@@ -4,6 +4,7 @@ import { UserRound, Mail, Wrench, CircleDollarSignIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import CustomerCancleRequest from "./CustomerCancleRequest";
+import Image from "next/image";
 
 type Booking = {
   _id: string | { $oid: string };
@@ -37,7 +38,9 @@ export default function CustomerBookings({ booking }: { booking: Booking }) {
       <div className="flex flex-col sm:flex-row">
         {/* Service Image */}
         <div className="relative h-52 shrink-0 overflow-hidden bg-zinc-800 sm:h-auto sm:w-64">
-          <img
+          <Image
+            width={200}
+            height={200}
             src={booking.imgae}
             alt={booking.title}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
@@ -109,8 +112,6 @@ export default function CustomerBookings({ booking }: { booking: Booking }) {
                 ${booking.price}
               </p>
             </div>
-
-            
 
             <div className="flex flex-wrap gap-2">
               {status === "pending" && (

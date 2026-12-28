@@ -4,6 +4,7 @@ import { Button } from "@base-ui/react";
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
+import { toast } from "../ui/toast";
 
 const RequestThisServiceButton = ({ service }) => {
   const { data: session } = useSession();
@@ -38,9 +39,13 @@ const RequestThisServiceButton = ({ service }) => {
 
       const result = await res.json()
       if(result.insertedId) {
-        router.push('/')
+        router.push('/services')
+        toast.add({
+            type: "success",
+            description: "Request has been created.",
+          })
       }
-      console.log(result);
+      // console.log(result);
       
     } else {
       console.log('You are not customer');
