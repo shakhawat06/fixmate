@@ -175,9 +175,9 @@ export default function SignupPage() {
 
       <div className="relative grid w-full max-w-5xl overflow-hidden rounded-2xl border border-[#1e3a8a]/60 bg-card shadow-2xl md:grid-cols-[2fr_3fr]">
         {/* Brand panel */}
-        <aside className="hidden flex-col justify-between gap-10 bg-gradient-to-br from-[#0a2148] via-[#061530] to-card p-8 md:flex">
+        <aside className="hidden flex-col justify-between gap-10 bg-linear-to-br from-[#0a2148] via-[#061530] to-card p-8 md:flex">
           <div className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-lg shadow-[#2f6bff]/30 ring-1 ring-[#6ea8ff]/40">
+            <span className="flex size-9 items-center justify-center rounded-lg bg-linear-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-lg shadow-[#2f6bff]/30 ring-1 ring-[#6ea8ff]/40">
               <Wrench className="size-5" />
             </span>
             FixMate
@@ -186,7 +186,7 @@ export default function SignupPage() {
           <div className="space-y-4">
             <h1 className="text-3xl font-semibold leading-tight tracking-tight">
               Join the{" "}
-              <span className="bg-gradient-to-r from-[#6ea8ff] via-[#2f6bff] to-[#a5c8ff] bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-[#6ea8ff] via-[#2f6bff] to-[#a5c8ff] bg-clip-text text-transparent">
                 FixMate
               </span>{" "}
               community.
@@ -220,14 +220,14 @@ export default function SignupPage() {
         <section className="p-6 sm:p-8">
           <header className="mb-6 space-y-1">
             <div className="mb-4 flex items-center gap-2 text-base font-semibold md:hidden">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-white ring-1 ring-[#6ea8ff]/40">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-linear-to-br from-[#2f6bff] to-[#0a1f44] text-white ring-1 ring-[#6ea8ff]/40">
                 <Wrench className="size-4" />
               </span>
               FixMate
             </div>
             <h2 className="text-2xl font-semibold tracking-tight">
               Create your{" "}
-              <span className="bg-gradient-to-r from-[#6ea8ff] to-[#2f6bff] bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-[#6ea8ff] to-[#2f6bff] bg-clip-text text-transparent">
                 account
               </span>
             </h2>
@@ -255,7 +255,7 @@ export default function SignupPage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full border border-[#6ea8ff]/40 bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-md shadow-[#2f6bff]/30 transition hover:brightness-110"
+                  className="absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full border border-[#6ea8ff]/40 bg-linear-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-md shadow-[#2f6bff]/30 transition hover:brightness-110"
                   aria-label="Upload profile picture"
                 >
                   {uploading ? (
@@ -412,7 +412,7 @@ export default function SignupPage() {
                       <span
                         className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md ${
                           selected
-                            ? "bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-white"
+                            ? "bg-linear-to-br from-[#2f6bff] to-[#0a1f44] text-white"
                             : "bg-muted text-muted-foreground"
                         }`}
                       >
@@ -471,7 +471,7 @@ export default function SignupPage() {
             <Button
               type="submit"
               size="lg"
-              className="mt-2 h-11 w-full bg-gradient-to-r from-[#0a1f44] via-[#1e4d91] to-[#2f6bff] text-sm text-white shadow-lg shadow-[#2f6bff]/25 transition hover:brightness-110"
+              className="mt-2 h-11 w-full bg-linear-to-r from-[#0a1f44] via-[#1e4d91] to-[#2f6bff] text-sm text-white shadow-lg shadow-[#2f6bff]/25 transition hover:brightness-110"
             >
               Create account
             </Button>

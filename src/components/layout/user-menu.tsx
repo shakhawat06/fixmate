@@ -94,7 +94,7 @@ export function UserMenu({
       </Menu.Trigger>
 
       <Menu.Portal>
-        <Menu.Positioner sideOffset={8} align="end" className="z-[60]">
+        <Menu.Positioner sideOffset={8} align="end" className="z-60">
           <Menu.Popup className="min-w-64 rounded-xl border border-[#1e3a8a]/60 bg-card p-1.5 shadow-2xl shadow-black/40 outline-none">
             <div className="flex items-center gap-3 px-2 py-2.5">
               <span className={cn(avatarClass, "size-10 text-base")}>

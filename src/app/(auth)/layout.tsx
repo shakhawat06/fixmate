@@ -1,13 +1,13 @@
 
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {  Geist_Mono, Roboto } from "next/font/google";
 import "./../globals.css";
 import { Toaster } from "@/components/ui/toast";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const robotoRegular = Roboto({
+  variable: "--font-roboto",
+  subsets: ["latin"]
+})
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen flex flex-col antialiased`}
+        className={`${robotoRegular.variable} ${geistMono.variable} min-h-screen flex flex-col antialiased`}
       >
         {children}
         <Toaster />

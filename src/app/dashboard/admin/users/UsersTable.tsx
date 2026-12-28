@@ -167,7 +167,7 @@ export default function UsersTable({ users }: { users: User[] }) {
               />
             </div>
 
-            <Select value={roleFilter} onValueChange={setRoleFilter}>
+            <Select value={roleFilter} onValueChange={(value) => setRoleFilter(value ?? "all")}>
               <SelectTrigger className="w-full border-zinc-800 bg-zinc-950 text-zinc-300 sm:w-[160px]">
                 <SelectValue placeholder="Filter role" />
               </SelectTrigger>

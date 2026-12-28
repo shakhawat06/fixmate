@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { Suspense, useState, type FormEvent } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import {
@@ -24,7 +24,7 @@ const inputClass =
 
 const labelClass = "mb-1.5 flex items-center gap-1.5 text-sm font-medium text-foreground"
 
-export default function SigninPage() {
+function SigninForm() {
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -65,9 +65,9 @@ export default function SigninPage() {
 
       <div className="relative grid w-full max-w-5xl overflow-hidden rounded-2xl border border-[#1e3a8a]/60 bg-card shadow-2xl md:grid-cols-[2fr_3fr]">
         {/* Brand panel */}
-        <aside className="hidden flex-col justify-between gap-10 bg-gradient-to-br from-[#0a2148] via-[#061530] to-card p-8 md:flex">
+        <aside className="hidden flex-col justify-between gap-10 bg-linear-to-br from-[#0a2148] via-[#061530] to-card p-8 md:flex">
           <div className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-lg shadow-[#2f6bff]/30 ring-1 ring-[#6ea8ff]/40">
+            <span className="flex size-9 items-center justify-center rounded-lg bg-linear-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-lg shadow-[#2f6bff]/30 ring-1 ring-[#6ea8ff]/40">
               <Wrench className="size-5" />
             </span>
             FixMate
@@ -76,7 +76,7 @@ export default function SigninPage() {
           <div className="space-y-4">
             <h1 className="text-3xl font-semibold leading-tight tracking-tight">
               Welcome back to your{" "}
-              <span className="bg-gradient-to-r from-[#6ea8ff] via-[#2f6bff] to-[#a5c8ff] bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-[#6ea8ff] via-[#2f6bff] to-[#a5c8ff] bg-clip-text text-transparent">
                 fix-it hub.
               </span>
             </h1>
@@ -104,14 +104,14 @@ export default function SigninPage() {
         <section className="p-6 sm:p-8">
           <header className="mb-6 space-y-1">
             <div className="mb-4 flex items-center gap-2 text-base font-semibold md:hidden">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-white ring-1 ring-[#6ea8ff]/40">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-linear-to-br from-[#2f6bff] to-[#0a1f44] text-white ring-1 ring-[#6ea8ff]/40">
                 <Wrench className="size-4" />
               </span>
               FixMate
             </div>
             <h2 className="text-2xl font-semibold tracking-tight">
               Welcome{" "}
-              <span className="bg-gradient-to-r from-[#6ea8ff] to-[#2f6bff] bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-[#6ea8ff] to-[#2f6bff] bg-clip-text text-transparent">
                 back
               </span>
             </h2>
@@ -195,7 +195,7 @@ export default function SigninPage() {
               type="submit"
               size="lg"
               disabled={submitting}
-              className="h-11 w-full bg-gradient-to-r from-[#0a1f44] via-[#1e4d91] to-[#2f6bff] text-sm text-white shadow-lg shadow-[#2f6bff]/25 transition hover:brightness-110"
+              className="h-11 w-full bg-linear-to-r from-[#0a1f44] via-[#1e4d91] to-[#2f6bff] text-sm text-white shadow-lg shadow-[#2f6bff]/25 transition hover:brightness-110"
             >
               {submitting ? (
                 <>
@@ -226,5 +226,13 @@ export default function SigninPage() {
         </section>
       </div>
     </div>
+  )
+}
+
+export default function SigninPage() {
+  return (
+    <Suspense>
+      <SigninForm />
+    </Suspense>
   )
 }

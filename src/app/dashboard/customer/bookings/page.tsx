@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import CustomerBookings from "@/components/dashboard/CustomerBookings";
+import CustomerBookings, { type Booking } from "@/components/dashboard/CustomerBookings";
 import { auth } from "@/lib/auth";
 
 const BookingsPage = async () => {
@@ -19,7 +19,7 @@ const BookingsPage = async () => {
     throw new Error("Failed to fetch bookings");
   }
 
-  const bookings = await res.json();
+  const bookings: Booking[] = await res.json();
 
 
   return (

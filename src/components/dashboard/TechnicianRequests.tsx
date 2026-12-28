@@ -27,7 +27,7 @@ type Booking = {
   userName: string;
   userEmail: string;
   technicianEmail: string;
-  stutus: string;
+  status: string;
 };
 
 type FilterStatus =
@@ -63,7 +63,7 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
 
   const filteredRequests = useMemo(() => {
     return requests.filter((request) => {
-      const status = normalizeStatus(request.stutus);
+      const status = normalizeStatus(request.status);
 
       const matchesSearch = [
         request.title,
@@ -92,7 +92,7 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
     {
       label: "Pending",
       value: requests.filter(
-        (item) => normalizeStatus(item.stutus) === "pending",
+        (item) => normalizeStatus(item.status) === "pending",
       ).length,
       icon: Clock3,
       color: "text-yellow-400",
@@ -101,7 +101,7 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
     {
       label: "In Progress",
       value: requests.filter(
-        (item) => normalizeStatus(item.stutus) === "in progress",
+        (item) => normalizeStatus(item.status) === "in progress",
       ).length,
       icon: Wrench,
       color: "text-sky-400",
@@ -110,7 +110,7 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
     {
       label: "Completed",
       value: requests.filter(
-        (item) => normalizeStatus(item.stutus) === "completed",
+        (item) => normalizeStatus(item.status) === "completed",
       ).length,
       icon: CheckCircle2,
       color: "text-green-400",
@@ -121,7 +121,7 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
   const router = useRouter()
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const hangleAcceptButton = async (id) => {
+  const hangleAcceptButton = async (id: string) => {
     // alert(id)
     const res = await fetch(`${API_URL}/request/${id}`, {
         method: 'PATCH',
@@ -134,7 +134,7 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
     }
   }
 
-  const handleCancleService = async (id) => {
+  const handleCancleService = async (id: string) => {
     const res  = await fetch(`${API_URL}/request/cancleRequest/${id}`, {
       method: 'PATCH'
     })
@@ -183,7 +183,7 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
         {filteredRequests.length > 0 ? (
           <div className="grid gap-5">
             {filteredRequests.map((request) => {
-              const status = normalizeStatus(request.stutus);
+              const status = normalizeStatus(request.status);
               const bookingId = getId(request._id);
 
               return (
@@ -282,7 +282,7 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
 
                         <div className="flex flex-wrap gap-2">
                           <Button
-                            onClick={() => handleCancleService(request._id)}
+                            onClick={() => handleCancleService(bookingId)}
                             variant="destructive"
                             className="border-zinc-700 bg-transparent text-zinc-300 hover:border-blue-500 hover:bg-blue-500/10 hover:text-blue-400"
                           >
@@ -291,7 +291,7 @@ const TechnicianRequests = ({ requests }: { requests: Booking[] }) => {
                           </Button>
 
                           {request.status == "pending" && (
-                            <Button onClick={() => hangleAcceptButton(request._id)} className="bg-blue-600 text-white hover:bg-blue-700">
+                            <Button onClick={() => hangleAcceptButton(bookingId)} className="bg-blue-600 text-white hover:bg-blue-700">
                               <Check className="ml-2 h-4 w-4" />
                               Accept
                             </Button>

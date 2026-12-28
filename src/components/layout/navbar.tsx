@@ -37,7 +37,7 @@ export function Navbar() {
           onClick={() => setOpen(false)}
           className="flex shrink-0 items-center gap-2 text-lg font-semibold tracking-tight"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-lg shadow-[#2f6bff]/30 ring-1 ring-[#6ea8ff]/40">
+          <span className="flex size-9 items-center justify-center rounded-lg bg-linear-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-lg shadow-[#2f6bff]/30 ring-1 ring-[#6ea8ff]/40">
             <Wrench className="size-5" />
           </span>
           FixMate

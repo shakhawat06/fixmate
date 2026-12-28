@@ -93,7 +93,7 @@ export function Footer() {
     <footer className="relative mt-auto overflow-hidden border-t border-[#1e3a8a]/40 bg-background">
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-32 left-1/2 size-[28rem] -translate-x-1/2 rounded-full bg-[#2f6bff]/10 blur-3xl"
+        className="pointer-events-none absolute -top-32 left-1/2 size-112 -translate-x-1/2 rounded-full bg-[#2f6bff]/10 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -104,7 +104,7 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-2 text-lg font-semibold tracking-tight"
             >
-              <span className="flex size-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-lg shadow-[#2f6bff]/30 ring-1 ring-[#6ea8ff]/40">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-linear-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-lg shadow-[#2f6bff]/30 ring-1 ring-[#6ea8ff]/40">
                 <Wrench className="size-5" />
               </span>
               FixMate

@@ -474,7 +474,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -690,12 +690,13 @@ export default function EditServicePage() {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
         <p className="text-sm text-red-400">{error}</p>
-        <Button asChild variant="outline">
-          <Link href="/dashboard/technician/services">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Services
-          </Link>
-        </Button>
+        <Link
+          href="/dashboard/technician/services"
+          className={buttonVariants({ variant: "outline" })}
+        >
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Services
+        </Link>
       </div>
     );
   }
@@ -705,11 +706,12 @@ export default function EditServicePage() {
       {/* Page Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Button size="icon" variant="outline" asChild>
-            <Link href="/dashboard/technician/services">
-              <ArrowLeft className="h-4 w-4" />
-            </Link>
-          </Button>
+          <Link
+            href="/dashboard/technician/services"
+            className={buttonVariants({ variant: "outline", size: "icon" })}
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
 
           <div>
             <h1 className="text-2xl font-bold tracking-tight">
@@ -766,7 +768,7 @@ export default function EditServicePage() {
                       onValueChange={(value) =>
                         setFormData((prev) => ({
                           ...prev,
-                          category: value,
+                          category: value ?? prev.category,
                         }))
                       }
                     >
@@ -901,7 +903,7 @@ export default function EditServicePage() {
                       onValueChange={(value) =>
                         setFormData((prev) => ({
                           ...prev,
-                          serviceMode: value,
+                          serviceMode: value ?? prev.serviceMode,
                         }))
                       }
                     >
@@ -1026,16 +1028,12 @@ export default function EditServicePage() {
                   {saving ? "Saving..." : "Update Service"}
                 </Button>
 
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="w-full"
-                  asChild
+                <Link
+                  href={`/dashboard/technician/services/view/${id}`}
+                  className={`${buttonVariants({ variant: "outline" })} w-full`}
                 >
-                  <Link href={`/dashboard/technician/services/view/${id}`}>
-                    Cancel
-                  </Link>
-                </Button>
+                  Cancel
+                </Link>
               </CardContent>
             </Card>
           </aside>

@@ -315,7 +315,7 @@ export default function AdminServicesPage() {
               />
             </div>
 
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <Select value={statusFilter} onValueChange={(value) => setStatusFilter(value ?? "all")}>
               <SelectTrigger className="w-full lg:w-45">
                 <Filter className="mr-2 h-4 w-4" />
                 <SelectValue placeholder="Approval status" />
@@ -328,7 +328,7 @@ export default function AdminServicesPage() {
               </SelectContent>
             </Select>
 
-            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+            <Select value={categoryFilter} onValueChange={(value) => setCategoryFilter(value ?? "all")}>
               <SelectTrigger className="w-full lg:w-45">
                 <SelectValue placeholder="Category" />
               </SelectTrigger>

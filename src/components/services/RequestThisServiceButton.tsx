@@ -6,7 +6,15 @@ import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
 import { toast } from "../ui/toast";
 
-const RequestThisServiceButton = ({ service }) => {
+type Service = {
+  _id: string;
+  title: string;
+  basePrice: number;
+  image: string;
+  technicianEmail: string;
+};
+
+const RequestThisServiceButton = ({ service }: { service: Service }) => {
   const { data: session } = useSession();
   const user = session?.user;
 

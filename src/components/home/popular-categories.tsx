@@ -202,7 +202,7 @@ export function PopularCategories() {
                     className={cn(
                       "flex size-10 items-center justify-center rounded-lg transition",
                       isActive
-                        ? "bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-white ring-1 ring-[#6ea8ff]/40"
+                        ? "bg-linear-to-br from-[#2f6bff] to-[#0a1f44] text-white ring-1 ring-[#6ea8ff]/40"
                         : "bg-muted text-[#6ea8ff] group-hover:bg-[#2f6bff]/10"
                     )}
                   >
@@ -227,7 +227,7 @@ export function PopularCategories() {
               className="animate-in fade-in slide-in-from-bottom-2 duration-300"
             >
               <div className="flex items-start gap-3">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-lg shadow-[#2f6bff]/25 ring-1 ring-[#6ea8ff]/40">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#2f6bff] to-[#0a1f44] text-white shadow-lg shadow-[#2f6bff]/25 ring-1 ring-[#6ea8ff]/40">
                   <ActiveIcon className="size-6" />
                 </span>
                 <div>

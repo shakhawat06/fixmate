@@ -103,7 +103,7 @@ const TechnicianInProgress = ({ requests }: { requests: Booking[] }) => {
 
   const router = useRouter()
 
-  const hangleAcceptButton = async (id) => {
+  const hangleAcceptButton = async (id: string) => {
     // alert(id)
     const API_URL = process.env.NEXT_PUBLIC_API_URL;
     const res = await fetch(`${API_URL}/request/${id}`, {

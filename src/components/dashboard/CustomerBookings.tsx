@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import CustomerCancleRequest from "./CustomerCancleRequest";
 import Image from "next/image";
 
-type Booking = {
+export type Booking = {
   _id: string | { $oid: string };
   serviceId: string;
   title: string;

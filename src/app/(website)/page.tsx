@@ -1,8 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, Clock, MapPin, ShieldCheck, Star } from "lucide-react"
 
-import { Navbar } from "@/components/layout/navbar"
-import { Footer } from "@/components/layout/footer"
 import { CategorySlider } from "@/components/home/category-slider"
 import { HowItWorks } from "@/components/home/how-it-works"
 import { PopularCategories } from "@/components/home/popular-categories"
@@ -30,11 +28,11 @@ export default function Home() {
           {/* Background */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0a2148]/70 via-background to-background"
+            className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#0a2148]/70 via-background to-background"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-[#2f6bff]/15 blur-3xl"
+            className="pointer-events-none absolute -top-40 left-1/2 size-144 -translate-x-1/2 rounded-full bg-[#2f6bff]/15 blur-3xl"
           />
 
           <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:px-8 lg:py-24">
@@ -46,7 +44,7 @@ export default function Home() {
 
               <h1 className="max-w-xl text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
                 Broken something?{" "}
-                <span className="bg-gradient-to-r from-[#6ea8ff] via-[#2f6bff] to-[#a5c8ff] bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-[#6ea8ff] via-[#2f6bff] to-[#a5c8ff] bg-clip-text text-transparent">
                   FixMate it.
                 </span>
               </h1>
@@ -59,7 +57,7 @@ export default function Home() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/services"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0a1f44] via-[#1e4d91] to-[#2f6bff] px-6 text-sm font-medium text-white shadow-lg shadow-[#2f6bff]/25 transition hover:brightness-110"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-linear-to-r from-[#0a1f44] via-[#1e4d91] to-[#2f6bff] px-6 text-sm font-medium text-white shadow-lg shadow-[#2f6bff]/25 transition hover:brightness-110"
                 >
                   Book a repair
                   <ArrowRight className="size-4" />
