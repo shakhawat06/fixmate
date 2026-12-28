@@ -24,8 +24,15 @@ const BackLink = () => (
   </Button>
 );
 
-const PaymentPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+const PaymentPage = async ({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ canceled?: string | string[] | undefined }>;
+}) => {
   const { id } = await params;
+  const { canceled } = await searchParams;
 
   const res = await fetch(`${API_URL}/request/${id}`, {
     cache: "no-store",
@@ -119,7 +126,7 @@ const PaymentPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   return (
     <div className="space-y-6">
       {header}
-      <PaymentCheckout booking={booking} />
+      <PaymentCheckout booking={booking} canceled={canceled === "1"} />
     </div>
   );
 };

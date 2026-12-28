@@ -123,7 +123,7 @@ const ROLE_MENUS: Record<RoleKey, RoleMenu> = {
 }
 
 const ACCOUNT_LINKS: DashboardLink[] = [
-  { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/dashboard/settings", label: "Settings", icon: Settings },
   { href: "/", label: "Back to site", icon: Home },
 ]
 

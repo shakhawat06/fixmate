@@ -129,7 +129,7 @@ export function UserMenu({
               <LayoutDashboard className="size-4 text-muted-foreground" />
               Dashboard
             </Menu.Item>
-            <Menu.Item render={<Link href="/settings" />} className={itemClass}>
+            <Menu.Item render={<Link href="/dashboard/settings" />} className={itemClass}>
               <Settings className="size-4 text-muted-foreground" />
               Settings
             </Menu.Item>

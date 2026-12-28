@@ -1,11 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import {
   ArrowRight,
-  CheckCircle2,
-  CreditCard,
   Loader2,
   Lock,
   Mail,
@@ -31,193 +28,54 @@ export type Booking = {
   status: string;
 };
 
-type CardField = "cardName" | "cardNumber" | "expiry" | "cvc";
-
-type FieldErrors = Partial<Record<CardField, string>>;
-
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
-const inputClass =
-  "h-11 w-full rounded-lg border border-zinc-700 bg-zinc-950/60 px-3 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/25 disabled:cursor-not-allowed disabled:opacity-60";
-
-const labelClass =
-  "mb-1.5 flex items-center gap-1.5 text-sm font-medium text-zinc-300";
 
 const getId = (id: Booking["_id"]) => (typeof id === "string" ? id : id.$oid);
 
-const onlyDigits = (value: string) => value.replace(/\D/g, "");
-
-const formatCardNumber = (value: string) =>
-  onlyDigits(value)
-    .slice(0, 16)
-    .replace(/(\d{4})(?=\d)/g, "$1 ")
-    .trim();
-
-const formatExpiry = (value: string) => {
-  const digits = onlyDigits(value).slice(0, 4);
-  if (digits.length <= 2) return digits;
-  return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-};
-
-function validate(fields: Record<CardField, string>): FieldErrors {
-  const errors: FieldErrors = {};
-
-  const name = fields.cardName.trim();
-  if (!name) errors.cardName = "Cardholder name is required.";
-  else if (name.length < 3) errors.cardName = "Enter the full name on the card.";
-
-  if (onlyDigits(fields.cardNumber).length !== 16) {
-    errors.cardNumber = "Enter a 16-digit card number.";
-  }
-
-  const [monthPart, yearPart] = fields.expiry.split("/");
-  const month = Number(monthPart);
-  const year = Number(yearPart);
-
-  if (
-    !monthPart ||
-    !yearPart ||
-    monthPart.length !== 2 ||
-    yearPart.length !== 2 ||
-    Number.isNaN(month) ||
-    Number.isNaN(year)
-  ) {
-    errors.expiry = "Use the MM/YY format.";
-  } else if (month < 1 || month > 12) {
-    errors.expiry = "Month must be between 01 and 12.";
-  } else {
-    const now = new Date();
-    // The card is valid through the last day of the printed month.
-    const expiryEnd = new Date(2000 + year, month, 0, 23, 59, 59);
-    if (expiryEnd < now) errors.expiry = "This card has expired.";
-  }
-
-  if (onlyDigits(fields.cvc).length !== 3) {
-    errors.cvc = "Enter the 3-digit CVC.";
-  }
-
-  return errors;
-}
-
-function FieldError({ id, message }: { id: string; message?: string }) {
-  if (!message) return null;
-  return (
-    <p id={id} className="mt-1.5 flex items-center gap-1 text-xs text-red-400">
-      <TriangleAlert className="size-3.5 shrink-0" />
-      {message}
-    </p>
-  );
-}
-
-function errorProps(field: CardField, errors: FieldErrors) {
-  const message = errors[field];
-  return {
-    "aria-invalid": Boolean(message),
-    "aria-describedby": message ? `${field}-error` : undefined,
-  };
-}
-
-export default function PaymentCheckout({ booking }: { booking: Booking }) {
+// Card details are collected by Stripe's hosted Checkout page — no card
+// fields live here. This component only asks the server for a Checkout
+// Session (priced from the booking server-side) and redirects to it.
+export default function PaymentCheckout({
+  booking,
+  canceled = false,
+}: {
+  booking: Booking;
+  canceled?: boolean;
+}) {
   const bookingId = getId(booking._id);
   const imageUrl = booking.imgae || booking.image;
   const amount = Number(booking.price) || 0;
 
-  const [cardName, setCardName] = useState("");
-  const [cardNumber, setCardNumber] = useState("");
-  const [expiry, setExpiry] = useState("");
-  const [cvc, setCvc] = useState("");
-
-  const [errors, setErrors] = useState<FieldErrors>({});
   const [apiError, setApiError] = useState("");
-  const [processing, setProcessing] = useState(false);
-  const [paid, setPaid] = useState<{ paymentId: string; amount: number } | null>(
-    null,
-  );
+  const [redirecting, setRedirecting] = useState(false);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const fields = { cardName, cardNumber, expiry, cvc };
-    const validationErrors = validate(fields);
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
-
+  const handlePay = async () => {
     setApiError("");
-    setProcessing(true);
+    setRedirecting(true);
 
     try {
       if (!API_URL) {
         throw new Error("API URL is not configured.");
       }
 
-      // Simulate the payment gateway confirming the charge.
-      await new Promise((resolve) => setTimeout(resolve, 1200));
-
-      const res = await fetch(`${API_URL}/payments`, {
+      const res = await fetch(`${API_URL}/create-checkout-session`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          bookingId,
-          amount,
-          method: "card",
-          cardLast4: onlyDigits(cardNumber).slice(-4),
-        }),
+        body: JSON.stringify({ bookingId }),
       });
 
       const result = await res.json().catch(() => null);
 
-      if (!res.ok || !result?.acknowledged) {
-        throw new Error(result?.message || "Payment failed. Please try again.");
+      if (!res.ok || !result?.url) {
+        throw new Error(result?.message || "Could not start payment. Please try again.");
       }
 
-      setPaid({ paymentId: result.paymentId, amount: result.amount });
+      window.location.assign(result.url);
     } catch (err) {
       setApiError(err instanceof Error ? err.message : "Something went wrong.");
-    } finally {
-      setProcessing(false);
+      setRedirecting(false);
     }
   };
-
-  if (paid) {
-    return (
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-8 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-500/10">
-          <CheckCircle2 className="h-8 w-8 text-green-400" />
-        </div>
-
-        <h2 className="mt-5 text-2xl font-bold">Payment successful</h2>
-
-        <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
-          You paid{" "}
-          <span className="font-semibold text-green-400">
-            ${paid.amount.toLocaleString("en-US")}
-          </span>{" "}
-          for &quot;{booking.title}&quot;. Your booking is now completed.
-        </p>
-
-        <p className="mt-3 text-xs text-zinc-500">
-          Transaction ID: {paid.paymentId.slice(-6).toUpperCase()}
-        </p>
-
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <Button
-            render={<Link href="/dashboard/customer/bookings" />}
-            className="bg-blue-600 text-white hover:bg-blue-700"
-          >
-            View My Bookings
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-          <Button
-            render={<Link href="/" />}
-            variant="outline"
-            className="border-zinc-700 bg-transparent text-zinc-300 hover:bg-zinc-800 hover:text-white"
-          >
-            Back to Home
-          </Button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="grid gap-6 lg:grid-cols-5">
@@ -297,13 +155,14 @@ export default function PaymentCheckout({ booking }: { booking: Booking }) {
         </div>
       </div>
 
-      {/* Payment form */}
+      {/* Stripe checkout */}
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 sm:p-6 lg:col-span-3">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-semibold">Payment details</h2>
+            <h2 className="text-lg font-semibold">Pay with Stripe</h2>
             <p className="mt-1 text-sm text-zinc-500">
-              Enter your card information to pay.
+              You&apos;ll be redirected to Stripe&apos;s secure checkout to
+              pay by card.
             </p>
           </div>
 
@@ -313,83 +172,17 @@ export default function PaymentCheckout({ booking }: { booking: Booking }) {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-          <div>
-            <label htmlFor="cardName" className={labelClass}>
-              <UserRound className="size-4 text-zinc-500" />
-              Name on card
-            </label>
-            <input
-              id="cardName"
-              type="text"
-              autoComplete="cc-name"
-              placeholder="John Doe"
-              value={cardName}
-              onChange={(event) => setCardName(event.target.value)}
-              className={inputClass}
-              {...errorProps("cardName", errors)}
-            />
-            <FieldError id="cardName-error" message={errors.cardName} />
-          </div>
-
-          <div>
-            <label htmlFor="cardNumber" className={labelClass}>
-              <CreditCard className="size-4 text-zinc-500" />
-              Card number
-            </label>
-            <input
-              id="cardNumber"
-              type="text"
-              inputMode="numeric"
-              autoComplete="cc-number"
-              placeholder="1234 5678 9012 3456"
-              value={cardNumber}
-              onChange={(event) => setCardNumber(formatCardNumber(event.target.value))}
-              className={inputClass}
-              {...errorProps("cardNumber", errors)}
-            />
-            <FieldError id="cardNumber-error" message={errors.cardNumber} />
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label htmlFor="expiry" className={labelClass}>
-                Expiry (MM/YY)
-              </label>
-              <input
-                id="expiry"
-                type="text"
-                inputMode="numeric"
-                autoComplete="cc-exp"
-                placeholder="MM/YY"
-                value={expiry}
-                onChange={(event) => setExpiry(formatExpiry(event.target.value))}
-                className={inputClass}
-                {...errorProps("expiry", errors)}
-              />
-              <FieldError id="expiry-error" message={errors.expiry} />
+        <div className="mt-6 space-y-5">
+          {canceled && (
+            <div
+              role="alert"
+              className="flex items-center gap-2 rounded-lg border border-yellow-500/20 bg-yellow-500/10 p-3 text-sm text-yellow-400"
+            >
+              <TriangleAlert className="size-4 shrink-0" />
+              Payment was canceled on Stripe. Nothing was charged — you can
+              try again whenever you&apos;re ready.
             </div>
-
-            <div>
-              <label htmlFor="cvc" className={labelClass}>
-                CVC
-              </label>
-              <input
-                id="cvc"
-                type="text"
-                inputMode="numeric"
-                autoComplete="cc-csc"
-                placeholder="123"
-                value={cvc}
-                onChange={(event) =>
-                  setCvc(onlyDigits(event.target.value).slice(0, 3))
-                }
-                className={inputClass}
-                {...errorProps("cvc", errors)}
-              />
-              <FieldError id="cvc-error" message={errors.cvc} />
-            </div>
-          </div>
+          )}
 
           {apiError && (
             <div
@@ -401,18 +194,19 @@ export default function PaymentCheckout({ booking }: { booking: Booking }) {
           )}
 
           <Button
-            type="submit"
-            disabled={processing}
+            type="button"
+            onClick={handlePay}
+            disabled={redirecting}
             className="h-12 w-full bg-blue-600 text-base text-white hover:bg-blue-700 disabled:bg-blue-600/60"
           >
-            {processing ? (
+            {redirecting ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Processing payment...
+                Redirecting to Stripe...
               </>
             ) : (
               <>
-                Pay ${amount.toLocaleString("en-US")}
+                Pay ${amount.toLocaleString("en-US")} with Stripe
                 <ArrowRight className="ml-2 h-4 w-4" />
               </>
             )}
@@ -420,10 +214,10 @@ export default function PaymentCheckout({ booking }: { booking: Booking }) {
 
           <p className="flex items-center justify-center gap-1.5 text-center text-xs text-zinc-500">
             <Lock className="h-3.5 w-3.5" />
-            Demo checkout — any 16-digit test card works. No real money is
-            charged.
+            Card details are entered on Stripe, never on this site. Test
+            card: 4242 4242 4242 4242, any future date &amp; CVC.
           </p>
-        </form>
+        </div>
       </div>
     </div>
   );
